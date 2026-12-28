@@ -1,0 +1,640 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Unbounded";
+  src: url("/fonts/unbounded-latin.woff2") format("woff2");
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Manrope";
+  src: url("/fonts/manrope-latin.woff2") format("woff2");
+  font-weight: 400 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/fonts/jetbrains-mono-latin.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme {
+  --font-hero: "Anton", "Unbounded", system-ui, sans-serif;
+  --font-display: "Unbounded", system-ui, sans-serif;
+  --font-sans: "Manrope", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+/* ==========================================================================
+   DUAL HARDWARE EDITIONS:
+   1. DARK  — "OBSIDIAN FIELD"   (Matte Carbon + Electric Acid Lime + Neon Sheen)
+   2. LIGHT — "TERRACOTTA CLAY"  (Desert Limestone + Espresso Ink + Vermilion + Print-Press Hover)
+   ========================================================================== */
+/* Default Edition: LIGHT ("TERRACOTTA CLAY") */
+:root,
+[data-theme="light"] {
+  --bg-canvas: #ddd4c4;
+  --bg-band: #cfc3ae;
+  --surface-1: #e8e0d2;
+  --surface-1-glass: rgba(232, 224, 210, 0.9);
+  --surface-2: #efe8db;
+  --surface-well: #c8bca7;
+  --surface-oled: #141210;
+  --ink-primary: #191410;
+  --ink-secondary: #3a3129;
+  --ink-muted: #594e43;
+  --ink-ghost: rgba(25, 20, 16, 0.13);
+  --accent-fill: #d9381e;
+  --accent-fill-hover: #191410;
+  --accent-on-fill: #f2ece0;
+  --accent-ink: #c52d14;
+  --accent-soft: rgba(217, 56, 30, 0.11);
+  --accent-border: rgba(217, 56, 30, 0.42);
+  --accent-glow: rgba(217, 56, 30, 0.28);
+  --status-dot: #1b5e4a;
+  --signal-coral: #b82710;
+  --signal-coral-soft: rgba(184, 39, 16, 0.13);
+  --border-subtle: rgba(25, 20, 16, 0.17);
+  --border-strong: rgba(25, 20, 16, 0.32);
+  --catchlight: rgba(255, 249, 238, 0.55);
+  --sheen-color: transparent;
+  --sheen-soft: transparent;
+  --hud-dot: rgba(25, 20, 16, 0.13);
+  --watermark-stroke: rgba(25, 20, 16, 0.28);
+  --hero-halo: radial-gradient(circle at 50% 42%, rgba(217, 56, 30, 0.11) 0%, rgba(221, 212, 196, 0) 56%),
+    radial-gradient(ellipse at 50% 100%, rgba(184, 168, 144, 0.55) 0%, transparent 62%);
+  --centerpiece-halo: radial-gradient(
+    ellipse at center,
+    rgba(217, 56, 30, 0.22) 0%,
+    rgba(164, 114, 72, 0.1) 48%,
+    transparent 74%
+  );
+  --card-shadow: 0 22px 54px -26px rgba(25, 20, 16, 0.24);
+  --stack-scrim: #c4b7a1;
+  --keycap-top: linear-gradient(180deg, #f3ede1 0%, #e5dccb 100%);
+  --keycap-pressed-bg: linear-gradient(180deg, #f2d4c8 0%, #e7beb0 100%);
+  --keycap-skirt: #a4967e;
+  --keycap-bevel: rgba(255, 250, 240, 0.85);
+  --nav-pill-bg: #191410;
+  --nav-pill-ink: #efe8db;
+  --grain-opacity: 0.042;
+
+  /* Compact Boxy GitHub Heatmap Scale (Rich Print Forest/Emerald Green on Warm Clay) */
+  --gh-0: #beb39f;
+  --gh-1: #7fd495;
+  --gh-2: #3ab55c;
+  --gh-3: #238636;
+  --gh-4: #14532d;
+
+  --app-vh: 1vh;
+  --app-vw: 1vw;
+  color-scheme: light;
+}
+
+/* Dark Edition: "OBSIDIAN FIELD" (higher specificity + later source order so Dark always overrides :root) */
+:root[data-theme="dark"] {
+  --bg-canvas: #070807;
+  --bg-band: #0b0e0b;
+  --surface-1: #0e110e;
+  --surface-1-glass: rgba(14, 17, 14, 0.86);
+  --surface-2: #151a15;
+  --surface-well: #080a08;
+  --surface-oled: #090b09;
+  --ink-primary: #eceee8;
+  --ink-secondary: #c5cdc7;
+  --ink-muted: #8d968f;
+  --ink-ghost: rgba(236, 238, 232, 0.13);
+  --accent-fill: #c8ff00;
+  --accent-fill-hover: #eceee8;
+  --accent-on-fill: #070807;
+  --accent-ink: #c8ff00;
+  --accent-soft: rgba(200, 255, 0, 0.1);
+  --accent-border: rgba(200, 255, 0, 0.34);
+  --accent-glow: rgba(200, 255, 0, 0.45);
+  --status-dot: #c8ff00;
+  --signal-coral: #ff4d36;
+  --signal-coral-soft: rgba(255, 77, 54, 0.15);
+  --border-subtle: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.17);
+  --catchlight: rgba(255, 255, 255, 0.07);
+  --sheen-color: rgba(200, 255, 0, 0.09);
+  --sheen-soft: rgba(255, 255, 255, 0.025);
+  --hud-dot: rgba(255, 255, 255, 0.09);
+  --watermark-stroke: rgba(255, 255, 255, 0.14);
+  --hero-halo: radial-gradient(circle at 50% 42%, rgba(200, 255, 0, 0.075) 0%, rgba(7, 8, 7, 0) 56%),
+    radial-gradient(ellipse at 50% 100%, rgba(7, 8, 7, 0.85) 0%, transparent 60%);
+  --centerpiece-halo: radial-gradient(
+    ellipse at center,
+    rgba(200, 255, 0, 0.48) 0%,
+    rgba(140, 190, 0, 0.14) 48%,
+    transparent 75%
+  );
+  --card-shadow: 0 36px 96px -32px rgba(0, 0, 0, 0.92);
+  --stack-scrim: #070807;
+  --keycap-top: linear-gradient(180deg, #1b201b 0%, #121612 100%);
+  --keycap-pressed-bg: linear-gradient(180deg, #1d2616 0%, #11170e 100%);
+  --keycap-skirt: #040504;
+  --keycap-bevel: rgba(255, 255, 255, 0.1);
+  --nav-pill-bg: #eceee8;
+  --nav-pill-ink: #070807;
+  --grain-opacity: 0.028;
+
+  /* Compact Boxy GitHub Heatmap Scale (Dark Emerald/Green) */
+  --gh-0: #161b18;
+  --gh-1: #0e4429;
+  --gh-2: #006d32;
+  --gh-3: #26a641;
+  --gh-4: #39d353;
+
+  --app-vh: 1vh;
+  --app-vw: 1vw;
+  color-scheme: dark;
+}
+
+/* Smooth radial iris wipe via native View Transitions API */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 9999;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+input,
+textarea,
+[contenteditable="true"] {
+  -webkit-user-select: text;
+  -moz-user-select: text;
+  -ms-user-select: text;
+  user-select: text;
+  -webkit-touch-callout: default;
+}
+
+img,
+picture,
+svg,
+canvas,
+video {
+  -webkit-user-drag: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+html {
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  scroll-behavior: auto;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+}
+
+section[id] {
+  scroll-margin-top: 84px;
+}
+
+::selection {
+  background-color: var(--accent-fill);
+  color: var(--accent-on-fill);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-ink);
+  outline-offset: 3px;
+}
+
+/* Precision desktop cursor — hides OS pointer universally except inputs & native top-layer <dialog> */
+@media (hover: hover) and (pointer: fine) and (min-width: 900px) {
+  html.precision-cursor-active,
+  html.precision-cursor-active * {
+    cursor: none !important;
+  }
+
+  html.precision-cursor-active input,
+  html.precision-cursor-active textarea,
+  html.precision-cursor-active select {
+    cursor: text !important;
+  }
+
+  /* Native <dialog> renders in browser Top Layer above DOM z-index: restore crisp OS pointer */
+  html.precision-cursor-active dialog,
+  html.precision-cursor-active dialog * {
+    cursor: auto !important;
+  }
+  html.precision-cursor-active dialog a,
+  html.precision-cursor-active dialog a *,
+  html.precision-cursor-active dialog button,
+  html.precision-cursor-active dialog button * {
+    cursor: pointer !important;
+  }
+  html.precision-cursor-active dialog input,
+  html.precision-cursor-active dialog textarea,
+  html.precision-cursor-active dialog select {
+    cursor: text !important;
+  }
+}
+
+/* Subtle organic tactile grain overlay (disabled on Tier 3 low-end) */
+.page-grain {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  background-image: url("/images/grain.png");
+  background-size: 220px 220px;
+  opacity: var(--grain-opacity);
+}
+
+/* Low-end PC performance mode (`html[data-perf="low"]`): disable heavy GPU blur/grain/filter passes */
+html[data-perf="low"] .page-grain,
+html[data-perf="low"] .hero-ambient-halo {
+  display: none !important;
+}
+
+html[data-perf="low"] .backdrop-blur-xl,
+html[data-perf="low"] .backdrop-blur-md,
+html[data-perf="low"] .backdrop-blur-sm,
+html[data-perf="low"] [class*="backdrop-blur"] {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+html[data-perf="low"] .timeline-halftone-bar {
+  filter: none !important;
+}
+
+html[data-perf="low"] .timeline-sweep-beam,
+html[data-perf="low"] .timeline-radar-ring,
+html[data-perf="low"] .cli-float,
+html[data-perf="low"] .animate-alert-pulse {
+  animation: none !important;
+}
+
+/* ==========================================================================
+   ICONIC HERO UTILITIES (DUAL-THEME AWARE)
+   ========================================================================== */
+.bg-hud-dots {
+  background-image: radial-gradient(var(--hud-dot) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+.watermark-text {
+  font-family: var(--font-hero);
+  font-weight: 400;
+  line-height: 0.78;
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--watermark-stroke);
+  user-select: none;
+}
+
+.hud-scanlines {
+  background-image: repeating-linear-gradient(
+    0deg,
+    var(--border-subtle) 0px,
+    var(--border-subtle) 1px,
+    transparent 1px,
+    transparent 5px
+  );
+}
+
+@keyframes cliFloat {
+  0%,
+  100% {
+    transform: rotate(-14deg) skewX(6deg) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: rotate(-14deg) skewX(6deg) translate3d(0, -5px, 0);
+  }
+}
+
+.cli-float {
+  transform: rotate(-14deg) skewX(6deg);
+  animation: cliFloat 6s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes timelineSweep {
+  0% {
+    transform: translate3d(-12vw, 0, 0);
+  }
+  100% {
+    transform: translate3d(112vw, 0, 0);
+  }
+}
+
+.timeline-sweep-beam {
+  animation: timelineSweep 5.5s linear infinite;
+  will-change: transform;
+}
+
+@keyframes timelineRadarPulse {
+  0%,
+  100% {
+    transform: translate3d(-50%, 0, 0) scale(0.88);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translate3d(-50%, 0, 0) scale(1.12);
+    opacity: 0.08;
+  }
+}
+
+.timeline-radar-ring {
+  transform: translate3d(-50%, 0, 0);
+  animation: timelineRadarPulse 3.4s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.timeline-track[data-paused="true"] .timeline-sweep-beam,
+.timeline-track[data-paused="true"] .timeline-radar-ring {
+  animation-play-state: paused;
+}
+
+@media (max-width: 639px) {
+  .cli-card,
+  .cli-float {
+    transform: none !important;
+    animation: none !important;
+  }
+}
+
+/* ==========================================================================
+   DISTINCT HOVER PHYSICS PER EDITION:
+   - DARK ("Obsidian Field"):  Pointer-tracked radial Acid-Lime neon border sheen
+   - LIGHT ("Terracotta Clay"): Tactile Print-Press diagonal lift + hard Espresso offset shadow
+   ========================================================================== */
+.anodized-surface {
+  position: relative;
+  background-color: var(--surface-1);
+  border: 1px solid var(--border-subtle);
+  box-shadow:
+    inset 0 1px 0 var(--catchlight),
+    var(--card-shadow);
+  transition:
+    transform 320ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 320ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 240ms ease,
+    background-color 260ms ease;
+}
+
+.anodized-surface::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 280ms ease;
+  background: radial-gradient(
+    440px circle at var(--mx, 50%) var(--my, 0%),
+    var(--sheen-color),
+    var(--sheen-soft) 38%,
+    transparent 70%
+  );
+}
+
+/* Dark edition hover: luminous radial sheen */
+@media (hover: hover) and (pointer: fine) {
+  [data-theme="dark"] .anodized-surface:hover {
+    border-color: var(--border-strong);
+  }
+  [data-theme="dark"] .anodized-surface:hover::before {
+    opacity: 1;
+  }
+
+  /* Light edition hover: ZERO radial glow -> tactile print-press physical lift + hard espresso offset shadow! */
+  [data-theme="light"] .anodized-surface::before {
+    display: none;
+  }
+  [data-theme="light"] .anodized-surface:hover {
+    border-color: #191410;
+    box-shadow:
+      inset 0 1px 0 var(--catchlight),
+      6px 6px 0 rgba(25, 20, 16, 0.88);
+    transform: translate3d(-3px, -3px, 0);
+  }
+  /* Sticky cards keep crisp print-press shadow + border snap without shifting sticky bounds */
+  [data-theme="light"] .anodized-surface.no-lift:hover {
+    transform: none;
+    border-color: #d9381e;
+    box-shadow:
+      inset 0 1px 0 var(--catchlight),
+      0 26px 60px -24px rgba(25, 20, 16, 0.32),
+      0 0 0 1.5px rgba(217, 56, 30, 0.35);
+  }
+}
+
+html[data-perf="low"] .anodized-surface::before {
+  display: none;
+}
+
+/* Tactile mechanical keycap button (Smoked Anodized in Dark / Retro Sandstone PBT in Light) */
+.keycap-btn {
+  position: relative;
+  border-radius: 16px;
+  border: 1px solid var(--border-subtle);
+  background: var(--keycap-top);
+  box-shadow:
+    inset 0 1px 0 var(--keycap-bevel),
+    0 4px 0 var(--keycap-skirt),
+    0 10px 20px -12px rgba(0, 0, 0, 0.32);
+  transition:
+    transform 130ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 130ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 180ms ease,
+    background 180ms ease;
+}
+
+.keycap-btn:hover {
+  border-color: var(--accent-ink);
+  transform: translateY(-1.5px);
+  box-shadow:
+    inset 0 1px 0 var(--keycap-bevel),
+    0 5.5px 0 var(--keycap-skirt),
+    0 14px 24px -12px rgba(0, 0, 0, 0.36);
+}
+
+[data-theme="light"] .keycap-btn:hover {
+  border-color: #191410;
+  box-shadow:
+    inset 0 1px 0 var(--keycap-bevel),
+    0 5px 0 #191410;
+}
+
+.keycap-btn:active,
+.keycap-btn[data-pressed="true"] {
+  transform: translateY(2.5px);
+  border-color: var(--accent-ink);
+  background: var(--keycap-pressed-bg);
+  box-shadow:
+    inset 0 1px 0 var(--keycap-bevel),
+    0 1.5px 0 var(--keycap-skirt),
+    0 0 22px -6px var(--accent-glow);
+}
+
+/* Primary CTA Button:
+   - DARK:  Acid-Lime glow -> crisp bone-white invert
+   - LIGHT: Vermilion Print-Press Stamp with horizontal Espresso Ink-Fill Wipe + 4px hard offset shadow! */
+.btn-lime-primary {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background-color: var(--accent-fill);
+  color: var(--accent-on-fill);
+  border: 1px solid rgba(25, 20, 16, 0.22);
+  box-shadow: 0 14px 34px -14px var(--accent-glow);
+  transition:
+    background-color 220ms ease,
+    color 220ms ease,
+    border-color 220ms ease,
+    transform 240ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 240ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[data-theme="dark"] .btn-lime-primary:hover {
+  background-color: var(--accent-fill-hover);
+  color: var(--bg-canvas);
+}
+
+[data-theme="light"] .btn-lime-primary {
+  border: 1.5px solid #191410;
+  box-shadow: 3px 3px 0 #191410;
+}
+
+[data-theme="light"] .btn-lime-primary::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-color: #191410;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 360ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[data-theme="light"] .btn-lime-primary:hover {
+  color: #f2ece0;
+  transform: translate3d(-2px, -2px, 0);
+  box-shadow: 5px 5px 0 #191410;
+}
+
+[data-theme="light"] .btn-lime-primary:hover::before {
+  transform: scaleX(1);
+}
+
+[data-theme="light"] .btn-lime-primary:active {
+  transform: translate3d(2px, 2px, 0);
+  box-shadow: 0 0 0 #191410;
+}
+
+/* Subtle animations */
+@keyframes alertPulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(217, 56, 30, 0.65);
+  }
+  50% {
+    opacity: 0.72;
+    transform: scale(0.92);
+    box-shadow: 0 0 0 5px rgba(217, 56, 30, 0);
+  }
+}
+
+.animate-alert-pulse {
+  animation: alertPulse 2s ease-in-out infinite;
+}
+
+@keyframes cursorBlink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.animate-cursor-blink {
+  animation: cursorBlink 1.05s steps(1) infinite;
+}
+
+/* Theme-aware subtle scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-canvas);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-alert-pulse,
+  .animate-cursor-blink,
+  .cli-float,
+  .timeline-sweep-beam,
+  .timeline-radar-ring {
+    animation: none;
+  }
+}

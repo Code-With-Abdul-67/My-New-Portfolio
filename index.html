@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Abdul Baseer — Platform Support Engineer &amp; Full Stack Developer</title>
+    <meta
+      name="description"
+      content="Abdul Baseer — Platform Support Engineer, Full Stack Developer & Graphic Designer building modern web apps, AI-powered tools, and digital experiences. Based in Karachi, PK."
+    />
+    <meta name="author" content="Abdul Baseer" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Abdul Baseer — Platform Support Engineer & Full Stack Developer" />
+    <meta
+      property="og:description"
+      content="Full-stack Next.js & PostgreSQL builds, Gemini AI tools, Graphic Designing, Linux CLI utilities, and enterprise Platform Operations."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#DDD4C4" />
+    <script>
+      !(function () {
+        try {
+          var t = localStorage.getItem('abdul-theme');
+          if (t === 'light' || t === 'dark') {
+            document.documentElement.dataset.theme = t;
+            document.documentElement.classList.toggle('dark', t === 'dark');
+            document.documentElement.style.colorScheme = t;
+            var m = document.querySelector('meta[name="theme-color"]');
+            if (m) m.setAttribute('content', t === 'dark' ? '#070807' : '#DDD4C4');
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Anton&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="preload" href="/fonts/unbounded-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
